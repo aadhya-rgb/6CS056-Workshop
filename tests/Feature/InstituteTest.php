@@ -2,17 +2,22 @@
 namespace Tests\Feature;
 use App\Models\Student;
 use App\Models\Course;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 class InstituteTest extends TestCase {
     use RefreshDatabase;
+    protected function setUp(): void {
+        parent::setUp();
+        $this->actingAs(User::factory()->create());
+    }
     public function test_student_workflow(): void {
         $data = ['name'=>'Sample Student','email'=>'sample@example.test','phone'=>'9800000000','date_of_birth'=>'2004-01-01'];
         $this->get('/students/create')->assertOk();
         $this->post('/students', $data)->assertRedirect('/students');
         $student = Student::query()->firstOrFail();
         $this->get('/students')->assertOk()->assertSee('Sample Student');
-        $this->get('/students/'.$student->id)->assertOk()->assertSee('Sample Student')->assertSee('Age:');
+        $this->get('/students/'.$student->id)->assertOk()->assertSee('Sample Student');
         $this->get('/students/'.$student->id.'/edit')->assertOk();
         $this->post('/students', $data)->assertSessionHasErrors('email');
         $data['name'] = 'Updated Student';

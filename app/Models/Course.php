@@ -7,4 +7,6 @@ namespace App\Models;
      protected $fillable = ['name', 'description', 'duration', 'fee', 'difficulty', 'is_active'];
      protected function casts(): array { return ['fee' => 'decimal:2', 'is_active' => 'boolean', 'duration' => 'integer']; }
 
- }
+
+ public function user() { return $this->belongsTo(User::class); }
+}
