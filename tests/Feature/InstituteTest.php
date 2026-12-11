@@ -12,7 +12,7 @@ class InstituteTest extends TestCase {
         $this->post('/students', $data)->assertRedirect('/students');
         $student = Student::query()->firstOrFail();
         $this->get('/students')->assertOk()->assertSee('Sample Student');
-        $this->get('/students/'.$student->id)->assertOk()->assertSee('Sample Student');
+        $this->get('/students/'.$student->id)->assertOk()->assertSee('Sample Student')->assertSee('Age:');
         $this->get('/students/'.$student->id.'/edit')->assertOk();
         $this->post('/students', $data)->assertSessionHasErrors('email');
         $data['name'] = 'Updated Student';
